@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Cookie;
@@ -33,8 +34,6 @@ class AuthController extends Controller
             $pwd = $passwordController->random_password(3,3,2,2);
             $email = $request->email;
 
-            // return 'Hasta acá todo bien';
-
             $user = User::create([
                 'user' => $request->user,
                 'password' => Hash::make($pwd),
@@ -45,16 +44,18 @@ class AuthController extends Controller
 
             $passwordController->enviarContraseñaTemporal($email,$pwd);
 
-            $token = $user->createToken('auth_token')->accessToken;
+            // $token = $user->createToken('auth_token')->accessToken;
 
             return response()->json([
+                'success' => true,
                 'message' => 'Usuario registrado exitosamente',
-                'user' => $user,
-                'token' => $token,
+                'user' => $user
+                // 'token' => $token,
             ], 201);
 
         } catch (Exception $e) {
             return response()->json([
+                'success' => false,
                 'message' => $e->getMessage()
             ], 500);
         }
@@ -63,13 +64,20 @@ class AuthController extends Controller
     // Login
     public function login(Request $request)
     {
-        $credentials = $request->only('usuario', 'contraseña');
+        $validator = $this->userValidation->validateLoginData($request->only('user', 'password'));
 
-        if (!Auth::attempt($credentials)) {
-            return response()->json(['message' => 'Credenciales incorrectas'], 401);
+        if ($validator->fails()) {
+            return response()->json(['success' => false, 'message' => $validator->errors()], 422);
         }
 
-        $user = Auth::user();
+        $credentials = $request->only('user', 'password');
+
+        $user = User::where('user', $credentials['user'])->first();
+
+        if (!$user || !Hash::check($credentials['password'], $user->password)) {
+        return response()->json(['success' => false, 'message' => 'Credenciales inválidas'], 401);
+        }
+
         $token = $user->createToken('auth_token')->accessToken;
 
         // Refresh token
@@ -86,6 +94,7 @@ class AuthController extends Controller
         );
 
         return response()->json([
+            'success' => true,
             'message' => 'Login exitoso',
             'user' => $user,
             'token' => $token,

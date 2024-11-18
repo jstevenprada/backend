@@ -25,4 +25,14 @@ class UserValidation
 
         return $validator;
     }
+
+    public function validateLoginData(array $data)
+    {
+        $validator = Validator::make($data, [
+            'user' => 'required|min:3|max:50',
+            'password' => ['required', new StrongPassword]
+        ]);
+
+        return $validator;
+    }
 }
