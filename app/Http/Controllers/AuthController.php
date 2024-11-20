@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Cookie;
 use App\Services\UserValidation;
 use App\Http\Controllers\PasswordController;
+use Illuminate\Support\Facades\Http;
 
 class AuthController extends Controller
 {
@@ -44,13 +45,10 @@ class AuthController extends Controller
 
             $passwordController->enviarContraseñaTemporal($email,$pwd);
 
-            // $token = $user->createToken('auth_token')->accessToken;
-
             return response()->json([
                 'success' => true,
                 'message' => 'Usuario registrado exitosamente',
                 'user' => $user
-                // 'token' => $token,
             ], 201);
 
         } catch (Exception $e) {
@@ -72,20 +70,76 @@ class AuthController extends Controller
 
         $credentials = $request->only('user', 'password');
 
-        $user = User::where('user', $credentials['user'])->first();
+        if (Auth::attempt(['user' => $request->user, 'password' => $request->password])) {
 
-        if (!$user || !Hash::check($credentials['password'], $user->password)) {
-        return response()->json(['success' => false, 'message' => 'Credenciales inválidas'], 401);
+            $user = Auth::user();
+            $token = [];
+
+            $response = Http::post(env('APP_URL') . '/oauth/token', [
+                'grant_type' => 'password',
+                'client_id' => env('PASSPORT_PASSWORD_CLIENT_ID'),
+                'client_secret' => env('PASSPORT_PASSWORD_SECRET'),
+                'username' => $request->user,
+                'password' => $request->password,
+                'scope' => '',
+            ]);
+
+            $token = $response->json();
+
+            // Refresh token
+            $cookie = cookie(
+                'refresh_token',
+                $token['refresh_token'],
+                900, // 15 Horas
+                '/',
+                null,
+                false,   // Secure
+                true,   // HttpOnly
+                false   // SameSite=None
+            );
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Login exitoso',
+                'token' => $token['access_token'],
+                'user' => $user
+            ])->cookie($cookie);
+
+        }
+        else {
+            return response()->json([
+                'success' => false,
+                'message' => 'Credenciales inválidas.',
+            ], 401);
+        }
+    }
+
+    // Refresh token
+    public function refreshToken(Request $request)
+    {
+        $refreshToken = $request->cookie('refresh_token');
+        
+        if (!$refreshToken) {
+            return response()->json(['success' => false, 'message' => 'El refresh token es necesario.'], 401);
         }
 
-        $token = $user->createToken('auth_token')->accessToken;
+        $token = [];
+
+        $response = Http::asForm()->post(env('APP_URL') . '/oauth/token', [
+            'grant_type' => 'refresh_token',
+            'refresh_token' => $refreshToken,
+            'client_id' => env('PASSPORT_PASSWORD_CLIENT_ID'),
+            'client_secret' => env('PASSPORT_PASSWORD_SECRET'),
+            'scope' => '',
+        ]);
+
+        $token = $response->json();
 
         // Refresh token
-        $refreshToken = Str::random(60); 
         $cookie = cookie(
             'refresh_token',
-            $refreshToken,
-            43200, // 30 días
+            $token['refresh_token'],
+            900, // 15 Horas
             '/',
             null,
             false,   // Secure
@@ -95,26 +149,8 @@ class AuthController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Login exitoso',
-            'user' => $user,
-            'token' => $token,
+            'message' => 'Token renovado exitosamente.',
+            'token' => $token['access_token']
         ])->cookie($cookie);
-    }
-
-    // Refresh token
-    public function refreshToken(Request $request)
-    {
-        $refreshToken = $request->cookie('refresh_token');
-
-        if (!$refreshToken) {
-            return response()->json(['message' => 'Refresh token missing'], 401);
-        }
-
-        // Generate new access token
-        $newAccessToken = $this->generateAccessToken($refreshToken);
-
-        return response()->json([
-            'access_token' => $newAccessToken,
-        ]);
     }
 }

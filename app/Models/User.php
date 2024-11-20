@@ -21,4 +21,9 @@ class User extends Authenticatable
     ];
     protected $hidden = ['password'];
     public $timestamps = false;
+
+    public function findForPassport(string $username): User
+    {
+        return $this->where('user', $username)->first();
+    }
 }
