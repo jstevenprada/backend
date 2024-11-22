@@ -16,10 +16,9 @@ use App\Http\Controllers\AuthController;
 |
 */
 
-Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/refresh', [AuthController::class, 'refreshToken']);
 
 Route::group(['middleware' => ['auth:api']], function () {
-    // Route::post('/refresh', [AuthController::class, 'refreshToken']);
+    Route::post('/register', [AuthController::class, 'register']);
 });
