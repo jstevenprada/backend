@@ -114,6 +114,11 @@ class AuthController extends Controller
         }
     }
 
+    public function test() {
+        $user = Auth::user();
+        return $user;
+    }
+
     // Refresh token
     public function refreshToken(Request $request)
     {
