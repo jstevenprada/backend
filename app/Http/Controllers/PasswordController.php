@@ -7,8 +7,7 @@ use Illuminate\Support\Facades\Mail;
 class PasswordController extends Controller
 {
     public function enviarContraseñaTemporal($email, $password)
-    {        
-        // Aquí puedes usar Mail para enviar la contraseña
+    {
         Mail::raw("Tu contraseña temporal es: $password", function ($message) use ($email) {
             $message->to($email)
             ->subject('Contraseña temporal');
