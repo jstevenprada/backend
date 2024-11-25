@@ -183,12 +183,10 @@ class AuthController extends Controller
         ])->cookie($cookie);
     }
 
-    public function logout(Request $request)
+    public function logout()
     {
-        // Opcional: Revocar el token en la base de datos si es necesario
-        if ($request->user()) {
-            $request->user()->token()->revoke();
-        }
+        $user = Auth::user();
+        $user->token()->revoke();
 
         // Eliminar la cookie del refresh_token
         $cookie = cookie('refresh_token', '', -1); // Expira en el pasado
