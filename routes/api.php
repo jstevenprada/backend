@@ -21,5 +21,6 @@ Route::post('/refresh', [AuthController::class, 'refreshToken']);
 
 Route::group(['middleware' => ['auth:api']], function () {
     Route::post('/register', [AuthController::class, 'register']);
+    Route::post('/logout', [AuthController::class, 'logout']);
     Route::post('/test', [AuthController::class, 'test']);
 });

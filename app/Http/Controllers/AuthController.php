@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\Opcion;
+use App\Models\OpcionPerfil;
+use App\Models\OpcionUser;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -98,11 +101,32 @@ class AuthController extends Controller
                 false   // SameSite=None
             );
 
+            // Lógica menú component, pendiente lógica opcion_perfil y opcion_user
+            $opciones = Opcion::all();
+            $menu = [];
+
+            foreach ($opciones as $item) {
+                if ($item['padre'] == 0) {
+                    $menu[] = $item;
+                }
+                if ($item['padre'] == 1) {
+                    $hijos = [];
+                    foreach ($opciones as $subItem) {
+                        if ($subItem['padre'] == $item['id']) {
+                            $hijos[] = $subItem;
+                        }
+                    }
+                    $item['hijos'] = $hijos;
+                    $menu[] = $item;
+                }
+            }
+
             return response()->json([
                 'success' => true,
                 'message' => 'Login exitoso',
                 'token' => $token['access_token'],
-                'user' => $user
+                'user' => $user,
+                'menu' => $menu
             ])->cookie($cookie);
 
         }
@@ -157,5 +181,22 @@ class AuthController extends Controller
             'message' => 'Token renovado exitosamente.',
             'token' => $token['access_token']
         ])->cookie($cookie);
+    }
+
+    public function logout(Request $request)
+    {
+        // Opcional: Revocar el token en la base de datos si es necesario
+        if ($request->user()) {
+            $request->user()->token()->revoke();
+        }
+
+        // Eliminar la cookie del refresh_token
+        $cookie = cookie('refresh_token', '', -1); // Expira en el pasado
+
+        // Retornar respuesta para el frontend con la cookie eliminada
+        return response()->json([
+            'success' => true,
+            'message' => 'Sesión cerrada correctamente.',
+        ])->withCookie($cookie);
     }
 }
