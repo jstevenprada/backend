@@ -26,7 +26,7 @@ class UserController extends Controller
             'success' => true,
             'message' => 'Usuarios cargados exitosamente.',
             'users' => $data
-        ], 201);
+        ], 200);
     }
 
     public function updateUser(Request $request)
@@ -49,7 +49,7 @@ class UserController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Usuario actualizado exitosamente.'
-            ], 201);
+            ], 200);
         } catch (Exception $e) {
             return response()->json([
                 'success' => false,
@@ -67,7 +67,7 @@ class UserController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Usuario eliminado.'
-            ], 201);
+            ], 200);
         } catch (Exception $e) {
             return response()->json([
                 'success' => false,
@@ -109,7 +109,7 @@ class UserController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Contraseña enviada exitosamente.'
-            ], 201);
+            ], 200);
 
         } catch (Exception $e) {
             return response()->json([

@@ -14,6 +14,6 @@ class PerfilController extends Controller
             'success' => true,
             'message' => 'Perfiles cargados exitosamente.',
             'perfiles' => $data
-        ], 201);
+        ], 200);
     }
 }

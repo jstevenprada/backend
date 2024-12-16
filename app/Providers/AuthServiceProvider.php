@@ -23,7 +23,7 @@ class AuthServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Passport::tokensExpireIn(now()->addMinutes(15));
+        Passport::tokensExpireIn(now()->addMinutes(360));
         Passport::refreshTokensExpireIn(now()->addMinutes(900));
     }
 }
