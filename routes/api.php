@@ -6,6 +6,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\PerfilController;
+use App\Http\Controllers\PacienteController;
+use App\Http\Controllers\OgaController;
 
 /*
 |--------------------------------------------------------------------------
@@ -34,4 +36,14 @@ Route::group(['middleware' => ['auth:api']], function () {
 
     // Perfil
     Route::get('/getPerfiles', [PerfilController::class, 'getPerfiles']);
+
+    // Pacientes
+    Route::get('/getPacientes', [PacienteController::class, 'getPacientes']);
+    Route::post('/detail', [PacienteController::class, 'detail']);
+    Route::post('/savePaciente', [PacienteController::class, 'savePaciente']);
+    Route::put('/updatePaciente', [PacienteController::class, 'updatePaciente']);
+    Route::post('/setOrtodoncia', [PacienteController::class, 'setOrtodoncia']);
+
+    // Oga
+    Route::get('/getOgas', [OgaController::class, 'getOgas']);
 });
