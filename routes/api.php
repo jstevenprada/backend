@@ -8,6 +8,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\PacienteController;
 use App\Http\Controllers\OgaController;
+use App\Http\Controllers\DiaNoLaboralController;
 
 /*
 |--------------------------------------------------------------------------
@@ -43,6 +44,12 @@ Route::group(['middleware' => ['auth:api']], function () {
     Route::post('/savePaciente', [PacienteController::class, 'savePaciente']);
     Route::put('/updatePaciente', [PacienteController::class, 'updatePaciente']);
     Route::post('/setOrtodoncia', [PacienteController::class, 'setOrtodoncia']);
+
+    // Día no laboral
+    Route::get('/getDiasNoLaborales', [DiaNoLaboralController::class, 'getDiasNoLaborales']);
+    Route::post('/saveDiaNoLaboral', [DiaNoLaboralController::class, 'saveDiaNoLaboral']);
+    Route::put('/updateDiaNoLaboral', [DiaNoLaboralController::class, 'updateDiaNoLaboral']);
+    Route::post('/deleteDiaNoLaboral', [DiaNoLaboralController::class, 'deleteDiaNoLaboral']);
 
     // Oga
     Route::get('/getOgas', [OgaController::class, 'getOgas']);
