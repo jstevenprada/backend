@@ -21,13 +21,19 @@ class Paciente extends Model
         'telefono'
     ];
     public $timestamps = false;
-    protected $appends = ['nombre_formateado'];
+    protected $appends = ['nombre_formateado', 'nombre_full'];
+
+    public function getNombreFullAttribute()
+    {
+        $lowercaseName = mb_strtolower($this->nombre, 'UTF-8');
+        $formatedName = mb_convert_case($lowercaseName, MB_CASE_TITLE, 'UTF-8');
+        return $formatedName.' - '.$this->tipo_documento.' '.$this->documento;
+    }
 
     public function getNombreFormateadoAttribute()
     {
         $lowercaseName = mb_strtolower($this->nombre, 'UTF-8');
         return mb_convert_case($lowercaseName, MB_CASE_TITLE, 'UTF-8');
-        // return ucwords(strtolower($this->nombre));
     }
 
     public function tratamientos()
