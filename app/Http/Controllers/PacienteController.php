@@ -26,7 +26,8 @@ class PacienteController extends Controller
                 'nombre' => $paciente->nombre_formateado,
                 'documento_full' => $paciente->tipo_documento." ".$paciente->documento,
                 'modelo' => $paciente->modelo,
-                'tipo' => $paciente->tipo." ".$paciente->tratamientoActivo->tipo ?? null
+                'tipo' => $paciente->tipo." ".$paciente->tratamientoActivo->tipo ?? null,
+                'lista' => $paciente->nombre_formateado." - ".$paciente->tipo_documento." ".$paciente->documento 
             ];
         });
         return response()->json([
@@ -84,6 +85,9 @@ class PacienteController extends Controller
             ]);
 
             $paciente_id = $paciente->id;
+
+            $fase1 = $request->fechas['fase1txt'];
+            if ($request->cliente === 'Ecopetrol' && $request->tratamiento === 'Ortodoncia') $fase1 = date('Y-m-d');
 
             $tratamiento = PacienteTratamiento::create([
                 'paciente_id' => $paciente_id,

@@ -133,7 +133,7 @@ class AuthController extends Controller
         else {
             return response()->json([
                 'success' => false,
-                'message' => 'Credenciales inválidas.',
+                'message' => 'Usuario y/o contraseña incorrectos.',
             ], 401);
         }
     }

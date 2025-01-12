@@ -9,6 +9,7 @@ use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\PacienteController;
 use App\Http\Controllers\OgaController;
 use App\Http\Controllers\DiaNoLaboralController;
+use App\Http\Controllers\CitaController;
 
 /*
 |--------------------------------------------------------------------------
@@ -50,6 +51,15 @@ Route::group(['middleware' => ['auth:api']], function () {
     Route::post('/saveDiaNoLaboral', [DiaNoLaboralController::class, 'saveDiaNoLaboral']);
     Route::put('/updateDiaNoLaboral', [DiaNoLaboralController::class, 'updateDiaNoLaboral']);
     Route::post('/deleteDiaNoLaboral', [DiaNoLaboralController::class, 'deleteDiaNoLaboral']);
+
+    // Citas
+    Route::get('/getCitas', [CitaController::class, 'getCitas']);
+    Route::get('/getCalendar', [CitaController::class, 'getCalendar']);
+    Route::post('/saveCita', [CitaController::class, 'saveCita']);
+    Route::put('/updateCita', [CitaController::class, 'updateCita']);
+    Route::post('/setAsistencia', [CitaController::class, 'setAsistencia']);
+    Route::post('/detailCita', [CitaController::class, 'detailCita']);
+    Route::get('/getTotalCitas', [CitaController::class, 'getTotalCitas']);
 
     // Oga
     Route::get('/getOgas', [OgaController::class, 'getOgas']);
