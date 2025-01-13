@@ -11,6 +11,7 @@ use App\Http\Controllers\OgaController;
 use App\Http\Controllers\DiaNoLaboralController;
 use App\Http\Controllers\CitaController;
 use App\Http\Controllers\FormatoController;
+use App\Http\Controllers\RecordatorioController;
 
 /*
 |--------------------------------------------------------------------------
@@ -65,6 +66,13 @@ Route::group(['middleware' => ['auth:api']], function () {
     Route::post('/setAsistencia', [CitaController::class, 'setAsistencia']);
     Route::post('/detailCita', [CitaController::class, 'detailCita']);
     Route::get('/getTotalCitas', [CitaController::class, 'getTotalCitas']);
+
+    // Recordatorios
+    Route::get('/getRecordatorios', [RecordatorioController::class, 'getRecordatorios']);
+    Route::post('/saveRecordatorio', [RecordatorioController::class, 'saveRecordatorio']);
+    Route::put('/updateRecordatorio', [RecordatorioController::class, 'updateRecordatorio']);
+    Route::post('/deleteRecordatorio', [RecordatorioController::class, 'deleteRecordatorio']);
+    Route::get('/getTotalRecordatorios', [RecordatorioController::class, 'getTotalRecordatorios']);
 
     // // Formatos
     // Route::get('/generar-pdf', [FormatoController::class, 'generarPDF']);
