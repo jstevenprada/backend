@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Carbon\Carbon;
 
 class Paciente extends Model
 {
@@ -21,7 +22,12 @@ class Paciente extends Model
         'telefono'
     ];
     public $timestamps = false;
-    protected $appends = ['nombre_formateado', 'nombre_full'];
+    protected $appends = ['nombre_formateado', 'nombre_full', 'edad'];
+
+    public function getEdadAttribute()
+    {
+        return Carbon::parse($this->fecha_nacimiento)->age;
+    }
 
     public function getNombreFullAttribute()
     {

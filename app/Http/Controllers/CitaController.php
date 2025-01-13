@@ -77,7 +77,7 @@ class CitaController extends Controller
             if ($paciente->nuevo === 1 && $paciente->tipo === 'Ecopetrol' && $paciente->tratamientoActivo->tipo === 'Ortodoncia') {
                 $citasCount = Cita::where('id_paciente', $idPaciente)->count();
 
-                if ($citasCount === 8 || $citasCount === 14) {
+                if ($citasCount === 8 || $citasCount === 14 || $citasCount === 20) {
                     $tratamiento = $paciente->tratamientoActivo;
                     $fechaActual = date('Y-m-d');
 
@@ -87,6 +87,9 @@ class CitaController extends Controller
                             break;
                         case 'Fase 2':
                             $tratamiento->fase3 = $fechaActual;
+                            break;
+                        case 'Fase 3':
+                            $tratamiento->fase4 = $fechaActual;
                             break;
                     }
 
