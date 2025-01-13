@@ -29,6 +29,31 @@ class UserController extends Controller
         ], 200);
     }
 
+    public function updatePassword(Request $request)
+    {
+        $validator = $this->userValidation->validateUpdatePassword($request->all());
+        if ($validator->fails()) {
+            return response()->json(['success' => false, 'message' => $validator->errors()], 422);
+        }
+
+        try {
+            $id = $request->id;
+            $user = User::find($id);
+            $user->password = Hash::make($request->new_password);
+            $user->save();
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Contraseña actualizada correctamente.'
+            ], 200);
+        } catch (Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => $e->getMessage()
+            ], 500);
+        }
+    }
+
     public function updateUser(Request $request)
     {
         $validator = $this->userValidation->validateUpdate($request->all());

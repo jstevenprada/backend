@@ -39,6 +39,7 @@ Route::group(['middleware' => ['auth:api']], function () {
     Route::get('/getUsers', [UserController::class, 'getUsers']);
     Route::put('/updateUser', [UserController::class, 'updateUser']);
     Route::delete('/deleteUser', [UserController::class, 'deleteUser']);
+    Route::put('/updatePassword', [UserController::class, 'updatePassword']);
 
     // Perfil
     Route::get('/getPerfiles', [PerfilController::class, 'getPerfiles']);
