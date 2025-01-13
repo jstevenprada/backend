@@ -10,6 +10,7 @@ use App\Http\Controllers\PacienteController;
 use App\Http\Controllers\OgaController;
 use App\Http\Controllers\DiaNoLaboralController;
 use App\Http\Controllers\CitaController;
+use App\Http\Controllers\FormatoController;
 
 /*
 |--------------------------------------------------------------------------
@@ -25,6 +26,9 @@ use App\Http\Controllers\CitaController;
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/refresh', [AuthController::class, 'refreshToken']);
 Route::post('/recovery', [UserController::class, 'recovery']);
+
+// Formatos
+Route::get('/generar-pdf', [FormatoController::class, 'generarPDF']);
 
 Route::group(['middleware' => ['auth:api']], function () {
     Route::post('/register', [AuthController::class, 'register']);
@@ -60,6 +64,9 @@ Route::group(['middleware' => ['auth:api']], function () {
     Route::post('/setAsistencia', [CitaController::class, 'setAsistencia']);
     Route::post('/detailCita', [CitaController::class, 'detailCita']);
     Route::get('/getTotalCitas', [CitaController::class, 'getTotalCitas']);
+
+    // // Formatos
+    // Route::get('/generar-pdf', [FormatoController::class, 'generarPDF']);
 
     // Oga
     Route::get('/getOgas', [OgaController::class, 'getOgas']);
