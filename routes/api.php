@@ -74,9 +74,8 @@ Route::group(['middleware' => ['auth:api']], function () {
     Route::post('/deleteRecordatorio', [RecordatorioController::class, 'deleteRecordatorio']);
     Route::get('/getTotalRecordatorios', [RecordatorioController::class, 'getTotalRecordatorios']);
 
-    // // Formatos
-    // Route::get('/generar-pdf', [FormatoController::class, 'generarPDF']);
-
     // Oga
     Route::get('/getOgas', [OgaController::class, 'getOgas']);
+    Route::post('/saveOga', [OgaController::class, 'saveOga']);
+    Route::put('/updateOga', [OgaController::class, 'updateOga']);
 });
