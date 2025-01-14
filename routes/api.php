@@ -12,6 +12,7 @@ use App\Http\Controllers\DiaNoLaboralController;
 use App\Http\Controllers\CitaController;
 use App\Http\Controllers\FormatoController;
 use App\Http\Controllers\RecordatorioController;
+use App\Http\Controllers\AbonoController;
 
 /*
 |--------------------------------------------------------------------------
@@ -78,4 +79,9 @@ Route::group(['middleware' => ['auth:api']], function () {
     Route::get('/getOgas', [OgaController::class, 'getOgas']);
     Route::post('/saveOga', [OgaController::class, 'saveOga']);
     Route::put('/updateOga', [OgaController::class, 'updateOga']);
+
+    // Abonos
+    Route::get('/getAbonos', [AbonoController::class, 'getAbonos']);
+    Route::post('/saveAbono', [AbonoController::class, 'saveAbono']);
+    Route::put('/updateAbono', [AbonoController::class, 'updateAbono']);
 });
