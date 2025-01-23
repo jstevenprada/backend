@@ -23,6 +23,7 @@ class PacienteTratamiento extends Model
         'fase3',
         'auditoria',
         'fase4',
+        'CUATROXDOS',
     ];
     public $timestamps = false;
 

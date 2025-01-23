@@ -17,7 +17,7 @@ class AbonoController extends Controller
 
     public function getAbonos()
     {
-        $data = Abono::with('paciente')->get();
+        $data = Abono::with('paciente')->orderBy('fecha', 'desc')->get();
         return response()->json([
             'success' => true,
             'message' => 'Abonos cargados exitosamente.',

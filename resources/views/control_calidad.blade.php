@@ -148,6 +148,8 @@
                     </ul>
                     @endif
                     <br>
+                    <span class="text-14">Se solicita autorización a {{ $fase }}</span>
+                    
                     <br>
                     <br>
                 </td>
@@ -156,7 +158,6 @@
                 <td colspan="2">
                     <strong>CONCEPTO ODONTÓLOGO ASESOR:</strong>
                     <br>
-                    Se solicita autorización a {{ $fase }}
                     <br>
                     <br>
                     <br>

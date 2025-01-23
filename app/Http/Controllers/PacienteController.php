@@ -86,8 +86,8 @@ class PacienteController extends Controller
 
             $paciente_id = $paciente->id;
 
-            $fase1 = $request->fechas['fase1txt'];
-            if ($request->cliente === 'Ecopetrol' && $request->tratamiento === 'Ortodoncia') $fase1 = date('Y-m-d');
+            // $fase1 = $request->fechas['fase1txt'];
+            // if ($request->cliente === 'Ecopetrol' && $request->tratamiento === 'Ortodoncia') $fase1 = date('Y-m-d');
 
             $tratamiento = PacienteTratamiento::create([
                 'paciente_id' => $paciente_id,
@@ -101,7 +101,8 @@ class PacienteController extends Controller
                 'fase2' => $request->fechas['fase2txt'],
                 'fase3' => $request->fechas['fase3txt'],
                 'auditoria' => $request->fechas['auditoriatxt'],
-                'fase4' => $request->fechas['fase4txt']
+                'fase4' => $request->fechas['fase4txt'],
+                'CUATROXDOS' => $request->cuatroxdos,
             ]);
 
             return response()->json([
@@ -153,6 +154,7 @@ class PacienteController extends Controller
             $tratamiento->fase3 = $request->fechas['fase3txt'];
             $tratamiento->auditoria = $request->fechas['auditoriatxt'];
             $tratamiento->fase4 = $request->fechas['fase4txt'];
+            $tratamiento->CUATROXDOS = $request->cuatroxdos;
 
             if ($tratamiento->isDirty()) {
                 $tratamiento->save();

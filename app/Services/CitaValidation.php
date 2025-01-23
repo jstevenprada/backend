@@ -16,6 +16,7 @@ class CitaValidation
             'tipo' => 'required|in:Valoración,Control,Aparato Ortopedia,Entrega Retenedores,Montaje Ortodoncia,Reagendamiento,Adaptación Aparato',
             'fecha' => 'required|date',
             'hora' => 'required|date_format:H:i,date_format:H:i:s',
+            'duracion' => 'required|integer',
             // 'hora' => [
             //     'required',
             //     'date_format:H:i',
@@ -56,6 +57,7 @@ class CitaValidation
             'tipo' => 'required|in:Valoración,Control,Aparato Ortopedia,Entrega Retenedores,Montaje Ortodoncia,Reagendamiento,Adaptación Aparato',
             'fecha' => 'required|date',
             'hora' => 'required|date_format:H:i,date_format:H:i:s',
+            'duracion' => 'required|integer',
             'fecha_hora' => [
                 function ($attribute, $value, $fail) use ($data) {
                     $exists = \DB::table('cita')
