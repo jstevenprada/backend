@@ -4,6 +4,8 @@ namespace App\Services;
 
 use Illuminate\Support\Facades\Validator;
 use App\Rules\StrongPassword;
+use App\Rules\MatchOldPassword;
+use App\Rules\StrongNewPassword;
 
 class UserValidation
 {
@@ -13,6 +15,21 @@ class UserValidation
      * @param array $data
      * @return \Illuminate\Contracts\Validation\Validator
      */
+    public function validateUpdatePassword(array $data)
+    {
+        $validator = Validator::make($data, [
+            'old_password' => ['required', new MatchOldPassword],
+            'new_password' => [
+                'required',
+                'different:old_password',
+                new StrongNewPassword
+            ],
+            'confirm_password' => 'required|same:new_password',
+        ]);
+
+        return $validator;
+    }
+
     public function validateRegisterData(array $data)
     {
         $validator = Validator::make($data, [

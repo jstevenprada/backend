@@ -11,6 +11,8 @@ use App\Http\Controllers\OgaController;
 use App\Http\Controllers\DiaNoLaboralController;
 use App\Http\Controllers\CitaController;
 use App\Http\Controllers\FormatoController;
+use App\Http\Controllers\RecordatorioController;
+use App\Http\Controllers\AbonoController;
 
 /*
 |--------------------------------------------------------------------------
@@ -39,6 +41,7 @@ Route::group(['middleware' => ['auth:api']], function () {
     Route::get('/getUsers', [UserController::class, 'getUsers']);
     Route::put('/updateUser', [UserController::class, 'updateUser']);
     Route::delete('/deleteUser', [UserController::class, 'deleteUser']);
+    Route::put('/updatePassword', [UserController::class, 'updatePassword']);
 
     // Perfil
     Route::get('/getPerfiles', [PerfilController::class, 'getPerfiles']);
@@ -65,9 +68,20 @@ Route::group(['middleware' => ['auth:api']], function () {
     Route::post('/detailCita', [CitaController::class, 'detailCita']);
     Route::get('/getTotalCitas', [CitaController::class, 'getTotalCitas']);
 
-    // // Formatos
-    // Route::get('/generar-pdf', [FormatoController::class, 'generarPDF']);
+    // Recordatorios
+    Route::get('/getRecordatorios', [RecordatorioController::class, 'getRecordatorios']);
+    Route::post('/saveRecordatorio', [RecordatorioController::class, 'saveRecordatorio']);
+    Route::put('/updateRecordatorio', [RecordatorioController::class, 'updateRecordatorio']);
+    Route::post('/deleteRecordatorio', [RecordatorioController::class, 'deleteRecordatorio']);
+    Route::get('/getTotalRecordatorios', [RecordatorioController::class, 'getTotalRecordatorios']);
 
     // Oga
     Route::get('/getOgas', [OgaController::class, 'getOgas']);
+    Route::post('/saveOga', [OgaController::class, 'saveOga']);
+    Route::put('/updateOga', [OgaController::class, 'updateOga']);
+
+    // Abonos
+    Route::get('/getAbonos', [AbonoController::class, 'getAbonos']);
+    Route::post('/saveAbono', [AbonoController::class, 'saveAbono']);
+    Route::put('/updateAbono', [AbonoController::class, 'updateAbono']);
 });

@@ -14,6 +14,7 @@ class Cita extends Model
         'tipo',
         'fecha',
         'hora',
+        'duracion',
         'asistencia',
         'procedimiento',
         'notas',

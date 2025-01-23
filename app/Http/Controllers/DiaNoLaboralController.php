@@ -100,28 +100,4 @@ class DiaNoLaboralController extends Controller
             ], 500);
         }
     }
-
-    // Plantilla
-    // public function deleteDiaNoLaboral()
-    // {
-    //     $validator = $this->dianolaboralValidation->validateId($request->all());
-
-    //     if ($validator->fails()) {
-    //         return response()->json(['success' => false, 'message' => $validator->errors()], 422);
-    //     }
-
-    //     try {
-            
-
-    //         return response()->json([
-    //             'success' => true,
-    //             'message' => 'Día no laboral eliminado correctamente.',
-    //         ], 200);
-    //     } catch (Exception $e) {
-    //         return response()->json([
-    //             'success' => false,
-    //             'message' => $e->getMessage()
-    //         ], 500);
-    //     }
-    // }
 }

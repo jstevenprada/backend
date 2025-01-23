@@ -22,7 +22,6 @@ class Oga extends Model
     {
         $lowercaseName = mb_strtolower($this->nombre, 'UTF-8');
         return mb_convert_case($lowercaseName, MB_CASE_TITLE, 'UTF-8');
-        // return ucwords(strtolower($this->nombre));
     }
 
 }

@@ -20,7 +20,10 @@ class CitaController extends Controller
 
     public function getCitas()
     {
-        $data = Cita::with('paciente')->get();
+        $data = Cita::with('paciente')
+        ->orderBy('fecha', 'desc')
+        ->orderBy('hora', 'desc')
+        ->get();
         return response()->json([
             'success' => true,
             'message' => 'Citas cargadas exitosamente.',
@@ -51,12 +54,12 @@ class CitaController extends Controller
 
         $data = $citas->map(function ($cita) {
             $start = Carbon::createFromFormat('Y-m-d H:i:s', $cita->fecha . ' ' .$cita->hora);
-            $end = $start->copy()->addMinutes(30);
+            $end = $start->copy()->addMinutes(intval($cita->duracion));
 
             return [
                 'start' => $start->format('Y-m-d H:i'),
                 'end' => $end->format('Y-m-d H:i'),
-                'title' => $cita->paciente->nombre_formateado
+                'title' => $cita->paciente->nombre_full.' '.$cita->paciente->tipo." ".$cita->paciente->tratamientoActivo->tipo
             ];
         });
 
@@ -74,13 +77,21 @@ class CitaController extends Controller
             $idPaciente = $request->id_paciente;
 
             $paciente = Paciente::find($idPaciente);
-            if ($paciente->nuevo === 1 && $paciente->tipo === 'Ecopetrol' && $paciente->tratamientoActivo->tipo === 'Ortodoncia') {
+            if ($paciente->nuevo === 1 && $paciente->tipo === 'Ecopetrol' && $paciente->tratamientoActivo->tipo === 'Ortodoncia' && $paciente->tratamientoActivo->CUATROXDOS === 0) {
                 $citasCount = Cita::where('id_paciente', $idPaciente)->count();
+                $controlesCount = Cita::where('id_paciente', $idPaciente)
+                                    ->where('tipo', 'Control')
+                                    ->count();
+                date_default_timezone_set('America/Bogota');
+                $fechaActual = date('Y-m-d');
 
-                if ($citasCount === 8 || $citasCount === 14 || $citasCount === 20) {
+                if ($citasCount === 2) {
+                    $tratamiento->fase1 = $fechaActual;
+                }
+
+                if ($controlesCount === 6 || $controlesCount === 12 || $controlesCount === 18) {
                     $tratamiento = $paciente->tratamientoActivo;
-                    $fechaActual = date('Y-m-d');
-
+                    
                     switch ($tratamiento->fase_activa) {
                         case 'Fase 1':
                             $tratamiento->fase2 = $fechaActual;
@@ -89,12 +100,13 @@ class CitaController extends Controller
                             $tratamiento->fase3 = $fechaActual;
                             break;
                         case 'Fase 3':
-                            $tratamiento->fase4 = $fechaActual;
+                            $tratamiento->auditoria = $fechaActual;
                             break;
                     }
-
-                    $tratamiento->save();
                 }
+
+                
+                $tratamiento->save();
             }
 
             $cita = Cita::find($id);
@@ -140,6 +152,7 @@ class CitaController extends Controller
                 'tipo' => $request->tipo,
                 'fecha' => $request->fecha,
                 'hora' => $request->hora,
+                'duracion' => $request->duracion,
                 'procedimiento' => $request->procedimiento,
                 'notas' => $request->notas,
                 'observacion' => $request->observacion,
@@ -175,6 +188,7 @@ class CitaController extends Controller
             $cita->tipo = $request->tipo;
             $cita->fecha = $request->fecha;
             $cita->hora = $request->hora;
+            $cita->duracion = $request->duracion;
             $cita->procedimiento = $request->procedimiento;
             $cita->notas = $request->notas;
             $cita->observacion = $request->observacion;
