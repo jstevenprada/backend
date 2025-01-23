@@ -14,8 +14,7 @@ class StrongPassword implements ValidationRule
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        if (!preg_match('/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%&*-_.])[A-Za-z\d@$!%*?&]{10,20}$/', $value)) {
-            // Si la validación falla, se ejecuta el callback $fail
+        if (!preg_match('/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%&*_\-+.?])[A-Za-z\d!@#$%&*_\-+.?]{10,20}$/', $value)) {
             $fail('El :attribute debe tener entre 10 y 20 caracteres, e incluir al menos una letra mayúscula, una letra minúscula, un número y un carácter especial.');
         }
     }

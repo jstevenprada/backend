@@ -8,7 +8,7 @@ class StrongNewPassword implements Rule
 {
     public function passes($attribute, $value)
     {
-        return preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&#])[A-Za-z\d@$!%*?&#]{10,20}$/', $value);
+        return preg_match('/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%&*_\-+.?])[A-Za-z\d!@#$%&*_\-+.?]{10,20}$/', $value);
     }
 
     public function message()
