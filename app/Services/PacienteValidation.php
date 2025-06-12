@@ -24,7 +24,7 @@ class PacienteValidation
             'fechas.fechatxt' => 'required|date',
             'cliente' => 'required|in:Particular,Ecopetrol,Sin asignar',
             'genero' => 'required|in:F,M',
-            'cie10' => 'required|string'
+            'cie10' => 'nullable|string'
         ]);
 
         return $validator;

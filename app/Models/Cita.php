@@ -12,6 +12,7 @@ class Cita extends Model
         protected $fillable = [
         'id_paciente',
         'tipo',
+        'tipo2',
         'fecha',
         'hora',
         'duracion',

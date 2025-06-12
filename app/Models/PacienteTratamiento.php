@@ -42,23 +42,20 @@ class PacienteTratamiento extends Model
     public function getFaseActivaAttribute()
     {
         $fases = [
-            'Fase 1' => $this->fase1,
-            'Fase 2' => $this->fase2,
-            'Fase 3' => $this->fase3,
-            'Fase 4' => $this->fase4,
+            'Fase 1' => $this->fase1 === '0000-00-00' ? null : $this->fase1,
+            'Fase 2' => $this->fase2 === '0000-00-00' ? null : $this->fase2,
+            'Fase 3' => $this->fase3 === '0000-00-00' ? null : $this->fase3,
+            'Fase 4' => $this->fase4 === '0000-00-00' ? null : $this->fase4,
         ];
 
-        // Filtrar las fases que tienen fecha definida
+        // Filtrar solo fechas definidas
         $fasesConFecha = array_filter($fases, fn($fecha) => !is_null($fecha));
 
-        // Si no hay fechas definidas, retornar "ninguna"
+
         if (empty($fasesConFecha)) {
             return 'Ninguna';
         }
-
-        // Obtener la fase con la fecha más reciente
-        $faseActiva = array_key_last($fasesConFecha);
-
-        return $faseActiva;
+    
+        return array_key_last($fasesConFecha);
     }
 }

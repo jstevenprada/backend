@@ -14,6 +14,7 @@ class CitaValidation
         $validator = Validator::make($data, [
             'id_paciente' => 'required|exists:paciente,id',
             'tipo' => 'required|in:Valoración,Control,Aparato Ortopedia,Entrega Retenedores,Montaje Ortodoncia,Reagendamiento,Adaptación Aparato',
+            'tipo2' => 'nullable|string',
             'fecha' => 'required|date',
             'hora' => 'required|date_format:H:i,date_format:H:i:s',
             'duracion' => 'required|integer',
@@ -55,6 +56,7 @@ class CitaValidation
             'id' => 'required|exists:cita,id',
             'id_paciente' => 'required|exists:paciente,id',
             'tipo' => 'required|in:Valoración,Control,Aparato Ortopedia,Entrega Retenedores,Montaje Ortodoncia,Reagendamiento,Adaptación Aparato',
+            'tipo2' => 'nullable|string',
             'fecha' => 'required|date',
             'hora' => 'required|date_format:H:i,date_format:H:i:s',
             'duracion' => 'required|integer',

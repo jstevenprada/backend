@@ -150,6 +150,7 @@ class CitaController extends Controller
             $cita = Cita::create([
                 'id_paciente' => $idPaciente,
                 'tipo' => $request->tipo,
+                'tipo2' => $request->tipo2,
                 'fecha' => $request->fecha,
                 'hora' => $request->hora,
                 'duracion' => $request->duracion,
@@ -186,6 +187,7 @@ class CitaController extends Controller
             $cita = Cita::find($idCita);
             $cita->id_paciente = $idPaciente;
             $cita->tipo = $request->tipo;
+            $cita->tipo2 = $request->tipo2;
             $cita->fecha = $request->fecha;
             $cita->hora = $request->hora;
             $cita->duracion = $request->duracion;

@@ -99,7 +99,7 @@ return [
     'starts_with' => 'El :attribute debe comenzar con uno de los siguientes: :values.',
     'string' => 'El :attribute debe ser una cadena de texto.',
     'timezone' => 'El :attribute debe ser una zona horaria válida.',
-    'unique' => 'El :attribute ya ha sido registrado.',
+    'unique' => 'El campo :attribute ya ha sido registrado.',
     'uploaded' => 'El :attribute no se pudo cargar.',
     'url' => 'El :attribute no es una URL válida.',
     'uuid' => 'El :attribute debe ser un UUID válido.',
