@@ -52,6 +52,7 @@ Route::group(['middleware' => ['auth:api']], function () {
     Route::post('/savePaciente', [PacienteController::class, 'savePaciente']);
     Route::put('/updatePaciente', [PacienteController::class, 'updatePaciente']);
     Route::post('/setOrtodoncia', [PacienteController::class, 'setOrtodoncia']);
+    Route::post('/setParticular', [PacienteController::class, 'setParticular']);
 
     // Día no laboral
     Route::get('/getDiasNoLaborales', [DiaNoLaboralController::class, 'getDiasNoLaborales']);

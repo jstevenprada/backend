@@ -76,6 +76,12 @@ class CitaController extends Controller
             $id = $request->id;
             $idPaciente = $request->id_paciente;
 
+            // Reglas:
+            // 1. No tener marcada la clasificación de paciente particular parcial
+            // 2. No tener habilitado la categoría 4x2
+            // 3. Control reagendamiento debe validar asistencia para sumar
+            // 4. Sólo pacientes nuevos creados de cero nuevo = 1
+            // 5. No cuenta en retención
             $paciente = Paciente::find($idPaciente);
             if ($paciente->nuevo === 1 && $paciente->tipo === 'Ecopetrol' && $paciente->tratamientoActivo->tipo === 'Ortodoncia' && $paciente->tratamientoActivo->CUATROXDOS === 0) {
                 $citasCount = Cita::where('id_paciente', $idPaciente)->count();
@@ -89,7 +95,7 @@ class CitaController extends Controller
                     $tratamiento->fase1 = $fechaActual;
                 }
 
-                if ($controlesCount === 6 || $controlesCount === 12 || $controlesCount === 18) {
+                if ($controlesCount === 6 || $controlesCount === 12) {
                     $tratamiento = $paciente->tratamientoActivo;
                     
                     switch ($tratamiento->fase_activa) {
@@ -99,9 +105,9 @@ class CitaController extends Controller
                         case 'Fase 2':
                             $tratamiento->fase3 = $fechaActual;
                             break;
-                        case 'Fase 3':
-                            $tratamiento->auditoria = $fechaActual;
-                            break;
+                        // case 'Fase 3':
+                        //     $tratamiento->auditoria = $fechaActual;
+                        //     break;
                     }
                 }
 

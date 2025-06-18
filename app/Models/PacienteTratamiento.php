@@ -24,6 +24,8 @@ class PacienteTratamiento extends Model
         'auditoria',
         'fase4',
         'CUATROXDOS',
+        'particular_parcial',
+        'retencion',
     ];
     public $timestamps = false;
 
@@ -50,7 +52,6 @@ class PacienteTratamiento extends Model
 
         // Filtrar solo fechas definidas
         $fasesConFecha = array_filter($fases, fn($fecha) => !is_null($fecha));
-
 
         if (empty($fasesConFecha)) {
             return 'Ninguna';

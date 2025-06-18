@@ -44,19 +44,19 @@ class PacienteController extends Controller
             
             return [
                 'id' => $paciente->id,
-                'oga' => $paciente->tratamientoActivo->oga->nombre_completo ?? null,
+                'oga' => $paciente->tratamientoActivo?->oga?->nombre_formateado,
                 'tipo_documento' => $paciente->tipo_documento,
                 'documento' => $paciente->documento,
                 'nombre' => $paciente->nombre_formateado,
                 'documento_full' => $paciente->tipo_documento . " " . $paciente->documento,
                 'modelo' => $paciente->modelo,
-                'tipo' => $paciente->tipo." ".$paciente->tratamientoActivo->tipo ?? null,
+                'tipo' => ($paciente->tipo ?? '') . " " . ($paciente->tratamientoActivo?->tipo ?? ''),
                 'lista' => $paciente->nombre_formateado . " - " . $paciente->tipo_documento . " " . $paciente->documento,
-                'inicio_tratamiento' => $paciente->tratamientoActivo->montaje,
-                'etapa_tratamiento' => $paciente->tratamientoActivo->fase_activa,
-                'meses_tratamiento' => $paciente->tratamientoActivo->montaje
-                                        ? Carbon::parse($paciente->tratamientoActivo->montaje)->diffInMonths(now())
-                                        : null,
+                'inicio_tratamiento' => $paciente->tratamientoActivo?->montaje,
+                'etapa_tratamiento' => ($paciente->tratamientoActivo?->fase_activa ?? '') . " - " . ($paciente->tratamientoActivo?->tipo ?? ''),
+                'meses_tratamiento' => $paciente->tratamientoActivo?->montaje
+                    ? Carbon::parse($paciente->tratamientoActivo->montaje)->diffInMonths(now())
+                    : null,
             ];
         });
         return response()->json([
@@ -202,52 +202,7 @@ class PacienteController extends Controller
         }
     }
 
-    // public function setTipificacion(Request $request)
-    // {
-    //     $validator = $this->pacienteValidation->validateDetail($request->id);
-
-    //     if ($validator->fails()) {
-    //         return response()->json(['success' => false, 'message' => $validator->errors()], 422);
-    //     }
-
-    //     $id = $request->id;
-
-    //     try {
-    //         $tratamiento = PacienteTratamiento::where('paciente_id', $id)->first();
-
-    //         if ($tratamiento) {
-    //             $tratamiento->activo = 0;
-    //             $tratamiento->save();
-
-    //             // Crear lógica ortopedia
-    //             $tratamiento = PacienteTratamiento::create([
-    //                 'paciente_id' => $id,
-    //                 'tipo' => $request->tratamiento,
-    //                 'paquete' => $request->paquete,
-    //                 'examen' => $request->fechas['examentxt'],
-    //                 'montaje' => $request->fechas['montajetxt'],
-    //                 'aparato_nuevo' => $request->fechas['apnuevotxt']
-    //             ]);
-
-    //             return response()->json([
-    //                 'success' => true,
-    //                 'message' => 'Tratamiento actualizado a ortopedia correctamente.',
-    //             ], 200);
-    //         } else {
-    //             return response()->json([
-    //                 'success' => false,
-    //                 'message' => 'El paciente no tiene un tratamiento activo.'
-    //             ], 500);
-    //         }
-    //     } catch (Exception $e) {
-    //         return response()->json([
-    //             'success' => false,
-    //             'message' => $e->getMessage()
-    //         ], 500);
-    //     }
-    // }
-
-    public function setOrtopedia(Request $request)
+    public function setParticular(Request $request)
     {
         $validator = $this->pacienteValidation->validateDetail($request->all());
 
@@ -264,7 +219,12 @@ class PacienteController extends Controller
                 $tratamiento->activo = 0;
                 $tratamiento->save();
 
-                // Crear lógica ortopedia
+                // Actualizar tipo de paciente
+                $paciente = Paciente::find($id);
+                $paciente->tipo = 'Particular';
+                $paciente->save();
+
+                // Crear lógica ortodoncia
                 $tratamiento = PacienteTratamiento::create([
                     'paciente_id' => $id,
                     'tipo' => $request->tratamiento,
@@ -276,7 +236,7 @@ class PacienteController extends Controller
 
                 return response()->json([
                     'success' => true,
-                    'message' => 'Tratamiento actualizado a ortopedia correctamente.',
+                    'message' => 'Paciente cambiado a Particular correctamente.',
                 ], 200);
             } else {
                 return response()->json([
